@@ -82,8 +82,8 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Une URL inexistante affiche « Mauvaise route ! 🚗 Cette page n'existe pas. »
 - [ ] Boutons vers « Demander un trajet » et l'accueil ; lisible à 360 px.
 
-**Fichiers concernés :** `frontend/src/pages/NotFoundPage.tsx` (à créer), `frontend/src/App.tsx`
-**💡 Indices :** route `path="*"` de React Router.
+**Fichiers concernés :** `frontend/src/app/pages/not-found-page.component.ts` (à créer), `frontend/src/app/app.routes.ts`
+**💡 Indices :** route `path: "**"` du routeur Angular.
 
 
 ### 🟡 REL-002 — Formulaire de demande en étapes, très simple
@@ -99,7 +99,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Récapitulatif lisible avant l'envoi.
 - [ ] Testé avec 2 personnes de plus de 70 ans (retours notés dans le wiki).
 
-**Fichiers concernés :** `frontend/src/pages/RequestPage.tsx`
+**Fichiers concernés :** `frontend/src/app/pages/request-page.component.ts`
 
 
 ### 🟢 REL-003 — Coordination : filtres par statut et par jour
@@ -113,7 +113,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Onglets « À organiser / Confirmées / Toutes » et sélecteur de jour.
 - [ ] Compteur de demandes à organiser dans le titre.
 
-**Fichiers concernés :** `frontend/src/pages/CoordinationPage.tsx`
+**Fichiers concernés :** `frontend/src/app/pages/coordination-page.component.ts`
 **💡 Indices :** l'API accepte déjà `?status=pending`.
 
 
@@ -129,7 +129,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Bouton « Proposer » à côté de chaque conducteur ; la liste se met à jour.
 - [ ] Tests API (succès, 404, 409).
 
-**Fichiers concernés :** `backend/app/routers/requests.py`, `frontend/src/pages/CoordinationPage.tsx`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/TripRequestController.java`, `frontend/src/app/pages/coordination-page.component.ts`
 
 
 ### 🟡 REL-005 — Disponibilité sur toute la durée de l'accompagnement
@@ -142,9 +142,9 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] La durée estimée (aller + temps sur place + retour) doit tenir dans le créneau du conducteur.
 - [ ] Temps sur place par motif dans le Cahier des charges (ex. santé : 1 h 30).
-- [ ] Doctests mis à jour.
+- [ ] Tests JUnit mis à jour (`MatchingTest`).
 
-**Fichiers concernés :** `backend/app/services/matching.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Matching.java`
 **💡 Indices :** vitesse moyenne en zone rurale : constante nommée (ex. 50 km/h).
 
 
@@ -160,7 +160,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Le score intègre le détour ; raisons affichées (« détour de 12 km »).
 - [ ] Tests : un conducteur sur le chemin passe devant un conducteur plus proche mais à l'opposé.
 
-**Fichiers concernés :** `backend/app/services/matching.py`, `backend/tests/test_matching.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Matching.java`, `backend/src/test/java/fr/relais/service/MatchingTest.java`
 
 
 ### 🟢 REL-007 — Rendre l'interface responsive
@@ -174,7 +174,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Menu burger sous 640 px ; la vue coordination passe en une colonne sous 800 px.
 - [ ] Aucun défilement horizontal à 360 px.
 
-**Fichiers concernés :** `frontend/src/components/Header.tsx`, `frontend/src/styles.css`
+**Fichiers concernés :** `frontend/src/app/components/header.component.ts`, `frontend/src/styles.css`
 
 
 ### 🟡 REL-008 — Répartir équitablement les trajets entre bénévoles
@@ -188,7 +188,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Le score favorise les bénévoles ayant fait moins de trajets ce mois-ci (pondération documentée).
 - [ ] Plafond mensuel par bénévole (paramètre) : au-delà, il n'est plus proposé.
 
-**Fichiers concernés :** `backend/app/services/matching.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Matching.java`
 
 
 ### 🟢 REL-009 — Ne pas proposer un conducteur déjà occupé
@@ -202,7 +202,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Un conducteur déjà affecté ou confirmé sur un trajet qui chevauche le créneau est exclu.
 - [ ] Test API dédié.
 
-**Fichiers concernés :** `backend/app/routers/requests.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/TripRequestController.java`
 
 
 ### 🟢 REL-010 — Véhicules adaptés (fauteuil roulant)
@@ -213,10 +213,10 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **personne en fauteuil roulant**, je veux qu'on m'envoie un véhicule adapté, afin de pouvoir voyager en sécurité.
 
 **Critères d'acceptation**
-- [ ] Champ `adapted_vehicle` sur les conducteurs (+ migration) ; seuls ceux-là sont proposés si la demande l'exige.
+- [ ] Champ `adaptedVehicle` sur les conducteurs (+ migration Flyway) ; seuls ceux-là sont proposés si la demande l'exige.
 - [ ] Case « Je me déplace en fauteuil roulant » dans le formulaire.
 
-**Fichiers concernés :** `backend/app/models.py`, `backend/app/routers/requests.py`, `frontend/src/pages/RequestPage.tsx`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/domain/Person.java`, `backend/src/main/java/fr/relais/web/TripRequestController.java`, `frontend/src/app/pages/request-page.component.ts`
 
 
 ### 🟢 REL-011 — Fiche bénévole : disponibilités et trajets du mois
@@ -230,7 +230,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] `GET /api/drivers` renvoie les créneaux et le nombre de trajets du mois.
 - [ ] Grille hebdomadaire lisible dans la page Conducteurs.
 
-**Fichiers concernés :** `backend/app/routers/drivers.py`, `frontend/src/pages/DriversPage.tsx`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/DriverController.java`, `frontend/src/app/pages/drivers-page.component.ts`
 
 
 ### 🟡 REL-012 — Géocoder les adresses avec l'API Adresse (BAN)
@@ -245,7 +245,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Autocomplétion d'adresse dans le formulaire ; score de confiance minimal.
 - [ ] Tests avec réponses enregistrées.
 
-**Fichiers concernés :** `backend/app/services/geocoding.py` (à créer), `frontend/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Geocoding.java` (à créer), `frontend/`
 
 
 ### 🟢 REL-013 — Tests de l'API demandes
@@ -258,7 +258,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] Création valide (201), passager inconnu (422), date passée (422), liste filtrée par statut.
 
-**Fichiers concernés :** `backend/tests/test_requests.py` (à créer)
+**Fichiers concernés :** `backend/src/test/java/fr/relais/web/TripRequestControllerTest.java` (à créer)
 
 
 ### 🔴 REL-014 — Charger les horaires de transport en commun (GTFS)
@@ -270,11 +270,11 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 
 **Critères d'acceptation**
 - [ ] Import d'un GTFS régional (stops, trips, stop_times, calendar) depuis transport.data.gouv.fr.
-- [ ] `transit_options` renvoie les trajets directs avec arrêts à moins de 800 m.
+- [ ] `Transit.transitOptions` renvoie les trajets directs avec arrêts à moins de 800 m.
 - [ ] Tests sur un mini-GTFS de test versionné.
 
-**Fichiers concernés :** `backend/app/services/transit.py`, `backend/app/gtfs_import.py` (à créer)
-**💡 Indices :** `parse_gtfs_time` gère déjà les heures après minuit.
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Transit.java`, `backend/src/main/java/fr/relais/service/GtfsImport.java` (à créer)
+**💡 Indices :** `Transit.parseGtfsTime` gère déjà les heures après minuit.
 
 
 ### 🟡 REL-015 — Afficher d'abord les options en transport en commun
@@ -288,7 +288,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Encart « En transport en commun » avec ligne, horaires et marche à pied.
 - [ ] Bouton « Proposer le bus au passager ».
 
-**Fichiers concernés :** `frontend/src/pages/CoordinationPage.tsx`
+**Fichiers concernés :** `frontend/src/app/pages/coordination-page.component.ts`
 
 
 ### 🔴 REL-016 — Calcul d'itinéraires routiers (OSRM)
@@ -300,10 +300,10 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 
 **Critères d'acceptation**
 - [ ] Service OSRM dans docker-compose avec l'extrait OpenStreetMap de la région.
-- [ ] `road_km` remplacé par un appel OSRM (repli sur l'estimation si indisponible).
+- [ ] `Geo.roadKm` remplacé par un appel OSRM (repli sur l'estimation si indisponible).
 - [ ] Procédure de mise à jour des données dans le wiki.
 
-**Fichiers concernés :** `docker-compose.yml`, `backend/app/services/geo.py`
+**Fichiers concernés :** `docker-compose.yml`, `backend/src/main/java/fr/relais/service/Geo.java`
 **💡 Indices :** extraits régionaux sur download.geofabrik.de.
 
 
@@ -318,8 +318,8 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Carte Leaflet (tuiles OSM, attribution) avec domicile, prise en charge et destination.
 - [ ] Tracé de l'itinéraire si OSRM est disponible.
 
-**Fichiers concernés :** `frontend/src/components/TripMap.tsx` (à créer)
-**💡 Indices :** `react-leaflet`.
+**Fichiers concernés :** `frontend/src/app/components/trip-map.component.ts` (à créer)
+**💡 Indices :** bibliothèque `leaflet`, encapsulée dans un composant Angular.
 
 
 ### 🟡 REL-018 — Prévenir le conducteur et le passager
@@ -334,7 +334,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Confirmation envoyée au passager quand le conducteur accepte.
 - [ ] Service SMTP de développement (Mailpit) ; SMS derrière une interface.
 
-**Fichiers concernés :** `backend/app/services/notifications.py` (à créer)
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Notifications.java` (à créer)
 
 
 ### 🟡 REL-019 — Réponse du conducteur : accepter ou refuser
@@ -348,7 +348,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Accepter → « confirmed » ; refuser → retour à « pending » avec le motif.
 - [ ] Page de réponse accessible depuis le lien de l'e-mail.
 
-**Fichiers concernés :** `backend/app/routers/requests.py`, `frontend/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/TripRequestController.java`, `frontend/`
 
 
 ### 🟢 REL-020 — Calculer le remboursement kilométrique
@@ -359,10 +359,10 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **trésorier de l'association**, je veux connaître le montant dû à chaque bénévole, afin de rembourser ses frais.
 
 **Critères d'acceptation**
-- [ ] `mileage_refund` implémentée (arrondi au centime, plafond mensuel paramétrable), doctests.
-- [ ] Le test `test_mileage_refund_rounds_to_cent` n'est plus ignoré et passe.
+- [ ] `Matching.mileageRefund` implémentée (arrondi au centime, plafond mensuel paramétrable), tests JUnit.
+- [ ] Le test `mileageRefundRoundsToCent` n'a plus d'annotation `@Disabled` et passe.
 
-**Fichiers concernés :** `backend/app/services/matching.py`, `backend/tests/test_matching.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Matching.java`, `backend/src/test/java/fr/relais/service/MatchingTest.java`
 
 
 ### 🟡 REL-021 — Relevé mensuel des frais des bénévoles
@@ -376,7 +376,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Page `/frais?mois=2026-12` : kilomètres et montant par bénévole.
 - [ ] Export CSV et PDF.
 
-**Fichiers concernés :** `backend/app/routers/expenses.py` (à créer), `frontend/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/ExpenseController.java` (à créer), `frontend/`
 
 
 ### 🟢 REL-022 — Clôturer un trajet effectué
@@ -390,7 +390,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Bouton « Trajet effectué » (km pré-remplis, modifiables) → statut « done ».
 - [ ] Impossible avant l'heure de départ.
 
-**Fichiers concernés :** `backend/app/routers/requests.py`, `frontend/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/TripRequestController.java`, `frontend/`
 
 
 ### 🟡 REL-023 — Trajets récurrents
@@ -404,7 +404,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Règle de récurrence (jours, date de fin) ; les demandes sont générées 14 jours à l'avance.
 - [ ] Modification ou annulation d'une occurrence sans toucher aux autres.
 
-**Fichiers concernés :** `backend/app/models.py`, migration, `backend/app/routers/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/domain/`, migration Flyway, `backend/src/main/java/fr/relais/web/`
 
 
 ### 🔴 REL-024 — Regrouper plusieurs passagers dans un même trajet
@@ -418,7 +418,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Détection des demandes compatibles (même destination, horaires proches, détour < 20 %).
 - [ ] Suggestion « Regrouper » avec gain en km ; tests sur des cas construits.
 
-**Fichiers concernés :** `backend/app/services/pooling.py` (à créer)
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Pooling.java` (à créer)
 **💡 Indices :** commencez par une recherche gloutonne, documentez ses limites.
 
 
@@ -433,7 +433,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Modèle d'optimisation (OR-Tools ou heuristique) : affectation et ordre des prises en charge.
 - [ ] Comparaison avec l'affectation manuelle sur les données de démo ; méthode dans le wiki.
 
-**Fichiers concernés :** `backend/app/services/optimizer.py` (à créer)
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Optimizer.java` (à créer)
 
 
 ### 🟡 REL-026 — Demande par téléphone : saisie par la coordinatrice
@@ -447,7 +447,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Formulaire de saisie rapide avec recherche du passager (ou création).
 - [ ] Fiche passager : besoins particuliers, contact d'un proche.
 
-**Fichiers concernés :** `frontend/src/pages/PhoneRequestPage.tsx` (à créer)
+**Fichiers concernés :** `frontend/src/app/pages/phone-request-page.component.ts` (à créer)
 
 
 ### 🔴 REL-027 — Serveur vocal et SMS pour les personnes non connectées
@@ -461,7 +461,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Interface d'envoi SMS / appel vocal abstraite ; implémentation de test qui écrit dans les logs.
 - [ ] Rappel la veille du trajet ; réponse « 1 = je confirme, 2 = j'annule ».
 
-**Fichiers concernés :** `backend/app/services/notifications.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Notifications.java`
 **💡 Indices :** choisissez le fournisseur en Discussions (coût, RGPD).
 
 
@@ -473,7 +473,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **équipe**, je veux que chaque PR soit vérifiée automatiquement, afin de ne jamais casser `main`.
 
 **Critères d'acceptation**
-- [ ] `ruff`, `mypy`, `pytest` (PostGIS en service) et `npm run build` sur chaque PR ; badge dans le README.
+- [ ] `mvn verify` (PostGIS en service) et `npm run lint && npm run build` sur chaque PR ; badge dans le README.
 
 **Fichiers concernés :** `.github/workflows/ci.yml` (à créer)
 
@@ -499,11 +499,11 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **coordinatrice**, je veux que chacun n'accède qu'à ce qui le concerne, afin de protéger les données des personnes accompagnées.
 
 **Critères d'acceptation**
-- [ ] Connexion, rôles passager / conducteur / coordinatrice ; dépendance `require_role`.
+- [ ] Connexion, rôles passager / conducteur / coordinatrice ; contrôle des rôles avec Spring Security (ex. `@PreAuthorize`).
 - [ ] Un passager ne voit que ses demandes, un conducteur que ses trajets (tests 403).
 - [ ] Téléphone stocké chiffré.
 
-**Fichiers concernés :** `backend/app/routers/auth.py` (à créer), `backend/app/core/auth.py`, `backend/app/models.py`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/AuthController.java` (à créer), `backend/src/main/java/fr/relais/security/CurrentUser.java`, `backend/src/main/java/fr/relais/domain/Person.java`
 
 
 ### 🟡 REL-031 — Frontend — Connexion et espaces par rôle
@@ -514,10 +514,10 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **utilisateur**, je veux arriver sur l'écran qui me concerne après connexion, afin d'aller à l'essentiel.
 
 **Critères d'acceptation**
-- [ ] Page `/connexion` ; redirection selon le rôle ; header `Authorization` dans `lib/http.ts`.
+- [ ] Page `/connexion` ; redirection selon le rôle ; header `Authorization` ajouté par un intercepteur HTTP Angular.
 - [ ] Menu adapté au rôle.
 
-**Fichiers concernés :** `frontend/src/pages/LoginPage.tsx` (à créer), `frontend/src/lib/http.ts`
+**Fichiers concernés :** `frontend/src/app/pages/login-page.component.ts` (à créer), `frontend/src/app/core/api.service.ts`
 
 
 ### 🟡 REL-032 — Espace conducteur : mes trajets
@@ -531,7 +531,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Liste des trajets à venir (adresse, heure, contact du passager visible 24 h avant seulement).
 - [ ] Historique et kilomètres du mois.
 
-**Fichiers concernés :** `frontend/src/pages/MyTripsPage.tsx` (à créer)
+**Fichiers concernés :** `frontend/src/app/pages/my-trips-page.component.ts` (à créer)
 
 
 ### 🟡 REL-033 — Espace passager : mes demandes
@@ -544,7 +544,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] Liste avec statut en clair ; annulation jusqu'à 2 h avant le départ (motif facultatif).
 
-**Fichiers concernés :** `frontend/src/pages/MyRequestsPage.tsx` (à créer)
+**Fichiers concernés :** `frontend/src/app/pages/my-requests-page.component.ts` (à créer)
 
 
 ### 🟡 REL-034 — RGPD : registre, durées de conservation, droits
@@ -558,7 +558,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Page wiki « Données personnelles » complétée : finalités, base légale, durées.
 - [ ] Purge automatique des demandes de plus de 24 mois ; export et suppression des données d'une personne.
 
-**Fichiers concernés :** wiki, `backend/app/routers/`
+**Fichiers concernés :** wiki, `backend/src/main/java/fr/relais/web/`
 
 
 ### 🟢 REL-035 — Audit d'accessibilité RGAA
@@ -612,7 +612,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Trajets réalisés par motif et par commune, kilomètres, personnes accompagnées, part de trajets en transport en commun.
 - [ ] Données agrégées uniquement (aucune personne identifiable) ; export PDF.
 
-**Fichiers concernés :** `backend/app/routers/stats.py` (à créer), `frontend/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/StatsController.java` (à créer), `frontend/`
 
 
 ### 🔴 REL-039 — Plusieurs territoires et associations
@@ -626,7 +626,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 - [ ] Entité `Territoire` ; isolation stricte des données entre territoires (tests).
 - [ ] Paramètres par territoire (barème, plafonds).
 
-**Fichiers concernés :** `backend/app/models.py`, migrations
+**Fichiers concernés :** `backend/src/main/java/fr/relais/domain/`, migrations Flyway
 
 
 ### 🟡 REL-040 — Images Docker de production
@@ -650,10 +650,10 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **administrateur**, je veux que les données sensibles soient protégées, afin de respecter la confiance des personnes accompagnées.
 
 **Critères d'acceptation**
-- [ ] Limitation de débit sur la connexion, en-têtes de sécurité, CORS strict, `pip-audit` / `npm audit` en CI.
+- [ ] Limitation de débit sur la connexion, en-têtes de sécurité, CORS strict, analyse des dépendances (OWASP Dependency-Check pour Maven, `npm audit`) en CI.
 - [ ] Journal d'accès aux fiches passagers.
 
-**Fichiers concernés :** `backend/app/main.py`, `.github/`
+**Fichiers concernés :** `backend/src/main/java/fr/relais/config/`, `.github/`
 
 
 ### 🟢 REL-042 — Calendrier des disponibilités du bénévole
@@ -666,7 +666,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] Grille hebdomadaire cliquable ; périodes d'absence ; `PUT /api/drivers/me/availability`.
 
-**Fichiers concernés :** `frontend/`, `backend/app/routers/drivers.py`
+**Fichiers concernés :** `frontend/`, `backend/src/main/java/fr/relais/web/DriverController.java`
 
 
 ### 🟢 REL-043 — Rappel la veille du trajet
@@ -679,7 +679,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] Tâche planifiée à 18 h : rappel aux passagers et conducteurs des trajets du lendemain.
 
-**Fichiers concernés :** `backend/app/scheduler.py` (à créer)
+**Fichiers concernés :** `backend/src/main/java/fr/relais/service/Reminders.java` (à créer, tâche `@Scheduled`)
 
 
 ### 🟡 REL-044 — Types TypeScript générés depuis l'OpenAPI
@@ -690,9 +690,9 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 > En tant que **développeur**, je veux que les types du front suivent l'API automatiquement, afin d'éviter les décalages.
 
 **Critères d'acceptation**
-- [ ] Script `npm run gen:api` (openapi-typescript) ; vérification en CI.
+- [ ] Script `npm run gen:api` (openapi-typescript, à partir de `/openapi.json` exposé par springdoc) ; vérification en CI.
 
-**Fichiers concernés :** `frontend/package.json`, `frontend/src/types/`
+**Fichiers concernés :** `frontend/package.json`, `frontend/src/app/core/models.ts`
 
 
 ### 🟢 REL-045 — Glossaire et cahier des charges : relecture
@@ -758,7 +758,7 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] Fonctions de formatage centralisées (`Intl`) et testées ; utilisées partout.
 
-**Fichiers concernés :** `frontend/src/lib/format.ts` (à créer)
+**Fichiers concernés :** `frontend/src/app/core/format.ts` (à créer)
 
 
 ### 🟡 REL-050 — Import des bénévoles depuis un tableur
@@ -771,5 +771,5 @@ Chaque User Story correspond à une **issue GitHub** suivie sur le kanban du pro
 **Critères d'acceptation**
 - [ ] Import CSV/XLSX avec aperçu, détection des doublons et rapport d'erreurs ligne par ligne.
 
-**Fichiers concernés :** `backend/app/routers/imports.py` (à créer)
+**Fichiers concernés :** `backend/src/main/java/fr/relais/web/ImportController.java` (à créer)
 
