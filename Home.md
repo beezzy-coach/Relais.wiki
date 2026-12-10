@@ -6,13 +6,13 @@
 
 Le squelette fonctionne déjà de bout en bout (base → API → mise en relation → interface). Les fonctionnalités manquantes sont marquées dans le code par :
 
-```python
-# TODO: À implémenter par le développeur (REL-0XX)
+```java
+// TODO: À implémenter par le développeur (REL-0XX)
 ```
 
 … et chaque `REL-0XX` correspond à une User Story détaillée dans le [Backlog](Backlog) et à une **issue GitHub** suivie sur le **kanban du projet**.
 
-> 💡 **Tout est fictif au départ.** Le seed crée 7 villages de la Creuse, une coordinatrice, 6 conducteurs bénévoles, 8 passagers et 12 demandes de trajet. Les tickets « géomatique » branchent ensuite le géocodage (Base adresse nationale), les itinéraires (OSRM) et les horaires de transport (GTFS).
+> 💡 **Tout est fictif au départ.** Au démarrage, l'API crée 7 villages de la Creuse, une coordinatrice, 6 conducteurs bénévoles, 8 passagers et 12 demandes de trajet. Les tickets « géomatique » branchent ensuite le géocodage (Base adresse nationale), les itinéraires (OSRM) et les horaires de transport (GTFS).
 
 ---
 
@@ -20,10 +20,11 @@ Le squelette fonctionne déjà de bout en bout (base → API → mise en relatio
 
 | Couche | Techno |
 |---|---|
-| Frontend | React 18, TypeScript, Vite, React Router |
-| Backend | Python 3.12, FastAPI, Pydantic v2 |
-| Base de données | PostgreSQL 16 + PostGIS, SQLAlchemy 2, Alembic |
-| Tests | pytest (+ doctests), TestClient FastAPI |
+| Frontend | Angular 18 (composants standalone), TypeScript |
+| Backend | Java 21, Spring Boot 3 (Web, Data JPA, Validation), Maven |
+| Base de données | PostgreSQL 16 + PostGIS, Hibernate, migrations Flyway |
+| Documentation de l'API | springdoc-openapi (Swagger UI) |
+| Tests | JUnit 5, AssertJ, Mockito |
 | Infra locale | Docker Compose |
 | Données ouvertes (à venir) | [API Adresse](https://adresse.data.gouv.fr/), [transport.data.gouv.fr](https://transport.data.gouv.fr/) (GTFS), [OpenStreetMap](https://www.openstreetmap.org/) / OSRM |
 
@@ -42,13 +43,13 @@ Puis ouvrir :
 
 | Service | URL |
 |---|---|
-| 🖥️ Application | http://localhost:5173 |
+| 🖥️ Application | http://localhost:4200 |
 | 📘 API — doc interactive (Swagger) | http://localhost:8000/docs |
 | 🔌 API — santé | http://localhost:8000/health |
 | 🚗 API — demandes | http://localhost:8000/api/requests |
 | 🗄️ Adminer (UI SQL) | http://localhost:8080 — système *PostgreSQL*, serveur `db`, utilisateur/mot de passe/base `relais` |
 
-Au démarrage, le backend applique les migrations et injecte les **données de démo** : *Claire*, coordinatrice de l'association, ses bénévoles et les demandes des prochains jours.
+Au démarrage, le backend applique les migrations Flyway et injecte les **données de démo** : *Claire*, coordinatrice de l'association, ses bénévoles et les demandes des prochains jours.
 
 ### Sans Docker (optionnel)
 
@@ -56,17 +57,14 @@ Au démarrage, le backend applique les migrations et injecte les **données de d
 # Terminal 1 — base de données seule
 docker compose up db
 
-# Terminal 2 — API
+# Terminal 2 — API (JDK 21 et Maven 3.9 requis)
 cd backend
-python -m venv .venv && source .venv/bin/activate   # Windows : .venv\Scripts\activate
-pip install -r requirements-dev.txt
-alembic upgrade head && python -m app.seed
-uvicorn app.main:app --reload
+mvn spring-boot:run
 
-# Terminal 3 — frontend
+# Terminal 3 — frontend (Node 20)
 cd frontend
 npm install
-npm run dev
+npm start
 ```
 
 > 💡 Si l'API n'est pas joignable, le frontend affiche des **données factices** (avec un bandeau d'avertissement) : vous pouvez travailler sur l'UI seule.
@@ -74,9 +72,10 @@ npm run dev
 ### Commandes utiles
 
 ```bash
-cd backend && pytest                    # tests (dont les doctests de app/services)
-cd backend && ruff check . && mypy app  # lint + typage
-cd backend && alembic revision --autogenerate -m "..."   # nouvelle migration
+cd backend && mvn test                  # tests JUnit
+cd backend && mvn verify                # compilation + tests + paquet
+# Nouvelle migration : ajoutez backend/src/main/resources/db/migration/V2__description.sql
+cd frontend && npm run lint             # vérification TypeScript
 cd frontend && npm run build            # build de production du front
 docker compose down -v                  # tout arrêter ET effacer la base
 ```
@@ -86,7 +85,7 @@ docker compose down -v                  # tout arrêter ET effacer la base
 | Fonctionnalité | État |
 |---|---|
 | Docker Compose (PostgreSQL + PostGIS, API, front, Adminer) | ✅ |
-| Modèles `Person`, `TripRequest`, `Availability` + migration + seed fictif | ✅ |
+| Entités `Person`, `TripRequest`, `Availability` + migration Flyway + données de démo fictives | ✅ |
 | Distances (haversine, estimation routière), disponibilités, classement des conducteurs | ✅ (à affiner : REL-005, REL-006, REL-008) |
 | `GET/POST /api/requests`, `GET /api/requests/{id}/candidates`, `GET /api/drivers` | ✅ |
 | Pages Accueil, Demander un trajet, Coordination, Conducteurs | ✅ (partielles) |
